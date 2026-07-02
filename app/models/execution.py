@@ -47,3 +47,8 @@ class Execution(BaseModel, db.Model):
         "User",
         back_populates="executions",
     )
+    logs = relationship(
+    "ExecutionLog",
+    back_populates="execution",
+    cascade="all, delete-orphan",
+)

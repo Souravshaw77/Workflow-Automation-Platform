@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-
+from datetime import timedelta
 load_dotenv()
 
 print("=" * 50)
@@ -17,6 +17,9 @@ class Config:
     SECRET_KEY = os.getenv("SECRET_KEY")
 
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(minutes=30)
+
+    JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=7)
 
     SQLALCHEMY_DATABASE_URI = (
         f"mysql+pymysql://"
@@ -28,3 +31,4 @@ class Config:
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    RESEND_API_KEY = os.getenv("RESEND_API_KEY")

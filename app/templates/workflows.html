@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Workflows
+{% endblock %}
+
+{% block page_title %}
+Workflow Management
+{% endblock %}
+
+{% block content %}
+
+<button id="create-btn">
+
+Create Workflow
+
+</button>
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Status</th>
+
+<th>Version</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="workflow-table">
+
+</tbody>
+
+</table>
+
+<div id="workflow-modal" class="modal">
+
+<div class="modal-content">
+
+<span class="close">&times;</span>
+
+<h2>Create Workflow</h2>
+
+<form id="workflow-form">
+
+<input
+type="text"
+id="workflow-name"
+placeholder="Workflow Name"
+required
+>
+<input
+    type="hidden"
+    id="workflow-id"
+>
+
+<textarea
+id="workflow-description"
+placeholder="Description"
+></textarea>
+
+<button
+    type="submit"
+    id="submit-btn"
+>
+    Create Workflow
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/workflow.js') }}"></script>
+
+{% endblock %}

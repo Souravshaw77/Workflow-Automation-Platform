@@ -1,0 +1,115 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Execution Details
+{% endblock %}
+
+{% block page_title %}
+Execution Details
+{% endblock %}
+
+{% block css %}
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/execution_details.css') }}"
+>
+
+{% endblock %}
+
+{% block content %}
+
+<input
+type="hidden"
+id="execution-id-input"
+value="{{ execution_id }}"
+>
+
+<div class="dashboard">
+
+    <div class="panel">
+
+        <h2>
+
+            Execution Details
+
+        </h2>
+
+        <p>
+
+            <strong>ID:</strong>
+
+            <span id="execution-id"></span>
+
+        </p>
+
+        <p>
+
+            <strong>Workflow:</strong>
+
+            <span id="workflow-name"></span>
+
+        </p>
+
+        <p>
+
+            <strong>Status:</strong>
+
+            <span id="execution-status"></span>
+
+        </p>
+
+        <p>
+
+            <strong>Started:</strong>
+
+            <span id="started-at"></span>
+
+        </p>
+
+        <p>
+
+            <strong>Completed:</strong>
+
+            <span id="completed-at"></span>
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="panel">
+
+        <h2>
+
+            Node Execution Timeline
+
+        </h2>
+
+        <div
+            id="execution-timeline"
+            class="timeline"
+        >
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/execution_details.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Organizations
+{% endblock %}
+
+{% block page_title %}
+Organizations
+{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+
+        <h2>
+
+            Organizations
+
+        </h2>
+
+        <button id="create-org-btn">
+
+            + Create Organization
+
+        </button>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+
+                <th>Slug</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="organization-table">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/organizations.js') }}"></script>
+
+{% endblock %}

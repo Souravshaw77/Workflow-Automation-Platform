@@ -34,3 +34,17 @@ class RoleType(Enum):
     ADMIN = "ADMIN"
     MEMBER = "MEMBER"
     VIEWER = "VIEWER"
+class OrganizationRole(Enum):
+    OWNER = "OWNER"
+    ADMIN = "ADMIN"
+    MEMBER = "MEMBER"
+    VIEWER = "VIEWER"
+class WorkflowStatus(Enum):
+    DRAFT = "DRAFT"
+    ACTIVE = "ACTIVE"
+    PAUSED = "PAUSED"
+    ARCHIVED = "ARCHIVED"
+class TriggerType(Enum):
+    MANUAL = "MANUAL"
+    WEBHOOK = "WEBHOOK"
+    SCHEDULE = "SCHEDULE"

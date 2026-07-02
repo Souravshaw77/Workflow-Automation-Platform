@@ -45,10 +45,6 @@ class User(BaseModel, db.Model):
         nullable=True
     )
 
-    organizations = relationship(
-        "Organization",
-        back_populates="owner"
-    )
 
     workflows = relationship(
         "Workflow",
@@ -58,6 +54,18 @@ class User(BaseModel, db.Model):
     executions = relationship(
         "Execution",
         back_populates="user"
+    )
+    owned_organization = relationship(
+        "Organization",
+        back_populates="owner",
+        uselist=False,
+        foreign_keys="Organization.owner_id",
+    )
+
+    organization_memberships = relationship(
+    "OrganizationMember",
+    back_populates="user",
+    cascade="all, delete-orphan",
     )
 
     def __repr__(self):

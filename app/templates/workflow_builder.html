@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Workflow Builder
+{% endblock %}
+
+{% block page_title %}
+Workflow Builder
+{% endblock %}
+
+{% block css %}
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/workflow_builder.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+<input
+    type="hidden"
+    id="workflow-id"
+    value="{{ workflow_id }}"
+>
+
+<div class="builder-header">
+
+    <div>
+
+        <h2>
+
+            Workflow Builder
+
+        </h2>
+
+        <p>
+
+            Design your automation workflow.
+
+        </p>
+
+    </div>
+
+    <div class="builder-actions">
+
+        <button id="add-step-btn">
+
+            + Add Step
+
+        </button>
+
+    </div>
+
+</div>
+<div id="step-modal" class="modal">
+    <div class="modal-content">
+        <span id="close-modal" class="close">&times;</span>
+
+        <h2>Add Step</h2>
+
+        <select id="node-type">
+            <option value="manual">Manual Trigger</option>
+            <option value="http_request">HTTP Request</option>
+            <option value="delay">Delay</option>
+            <option value="condition">Condition</option>
+            <option value="email">Email</option>
+        </select>
+
+        <div id="dynamic-fields"></div>
+
+        <br>
+
+        <button id="add-node">
+            Add Step
+        </button>
+    </div>
+</div>
+
+<hr>
+
+<div
+    id="workflow-nodes"
+    class="workflow-canvas">
+</div>
+
+<hr>
+
+<button id="save-workflow">
+    Save Workflow
+</button>
+
+<button id="execute-workflow">
+    Execute Workflow
+</button>
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/workflow_builder.js') }}"></script>
+{% endblock %}

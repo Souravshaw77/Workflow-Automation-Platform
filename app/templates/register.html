@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block css %}
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/auth.css') }}"
+>
+
+{% endblock %}
+
+{% block body %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>FlowForge</h1>
+
+        <p>Create your account</p>
+
+        <input
+        id="name"
+        type="text"
+        placeholder="Full Name"
+        >
+
+        <input
+        id="email"
+        type="email"
+        placeholder="Email"
+        >
+
+        <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        >
+
+        <button id="register-btn">
+
+            Register
+
+        </button>
+
+        <br><br>
+
+        <a href="/">
+
+            Already have an account?
+
+        </a>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+{% endblock %}

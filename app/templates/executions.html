@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Execution History
+{% endblock %}
+
+{% block page_title %}
+Execution History
+{% endblock %}
+{% block css %}
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+
+{% endblock %}
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h1>
+
+            Execution History
+
+        </h1>
+
+        <p>
+
+            Monitor workflow executions
+
+        </p>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Workflow</th>
+
+                <th>Status</th>
+
+                <th>Started</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="execution-history">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/executions.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+{% block css %}
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                FlowForge Dashboard
+
+            </h1>
+
+            <p>
+
+                Monitor and manage your workflow automations.
+
+            </p>
+
+        </div>
+
+        <a
+        href="/workflows"
+        class="dashboard-btn"
+        >
+
+            + New Workflow
+
+        </a>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>Workflows</h3>
+
+            <h1 id="workflow-count">0</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Executions</h3>
+
+            <h1 id="execution-count">0</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Success Rate</h3>
+
+            <h1 id="success-rate">0%</h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Running</h3>
+
+            <h1 id="running-count">0</h1>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="panel">
+
+            <h2>
+
+                Recent Workflows
+
+            </h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="workflow-table">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>
+
+                Recent Executions
+
+            </h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="execution-table">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{{ super() }}
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

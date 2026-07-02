@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h1 class="logo">
+
+            ⚡ FlowForge
+
+        </h1>
+
+        <ul>
+
+            <li>
+
+                <a href="/dashboard">
+
+                    📊 Dashboard
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/workflows">
+
+                    ⚙️ Workflows
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/executions">
+
+                    📜 Executions
+
+                </a>
+
+            </li>
+
+        </ul>
+
+        <div class="sidebar-footer">
+
+            <a href="#" id="logout-btn">
+
+                🚪 Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="navbar">
+
+            <h2>
+
+                {% block page_title %}
+                Dashboard
+                {% endblock %}
+
+            </h2>
+
+            <span id="username">
+
+                User
+
+            </span>
+
+        </header>
+
+        <section class="content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+{% endblock %}
